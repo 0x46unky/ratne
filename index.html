@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ratne</title>
+  <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="logo">Ratne</h1>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><span id="stat-played" class="stat-value">0</span><span class="stat-label" data-i18n="played">Played</span></div>
+      <div class="stat"><span id="stat-winpct" class="stat-value">0</span><span class="stat-label" data-i18n="winPct">Win %</span></div>
+      <div class="stat"><span id="stat-avg" class="stat-value">–</span><span class="stat-label" data-i18n="avgGuesses">Avg guesses</span></div>
+      <div class="stat"><span id="stat-maxstreak" class="stat-value">0</span><span class="stat-label" data-i18n="maxStreak">Max streak</span></div>
+    </div>
+    <div class="actions">
+      <button type="button" id="btn-player" class="player-btn" data-i18n-title="player" title="Player">👤 <span id="player-name">Guest</span></button>
+      <button type="button" id="btn-board" class="icon-btn" data-i18n-title="leaderboard" title="Leaderboard">🏆</button>
+      <div class="len-switch" role="group" aria-label="Word length">
+        <button type="button" data-len="5">5</button>
+        <button type="button" data-len="6">6</button>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="de">DE</button>
+      </div>
+      <button type="button" id="btn-reset" class="icon-btn" title="Reset statistics">↺</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="message" class="message" role="status"></div>
+    <div id="board" class="board" aria-label="Game board"></div>
+    <button type="button" id="btn-new" class="primary hidden" data-i18n="newGame">New game</button>
+    <div id="keyboard" class="keyboard"></div>
+    <p id="source-info" class="source-info"></p>
+    <p id="sync-info" class="source-info"></p>
+  </main>
+
+  <!-- Spieler -->
+  <dialog id="dlg-player">
+    <form method="dialog" class="dlg-close"><button class="icon-btn" aria-label="Close">✕</button></form>
+    <h2 data-i18n="player">Player</h2>
+
+    <section id="player-current" class="hidden">
+      <p><span data-i18n="loggedInAs">Playing as</span> <strong id="player-current-name"></strong></p>
+      <label class="field">
+        <span data-i18n="playerCode">Player code</span>
+        <span class="row-input">
+          <input id="player-code" readonly>
+          <button type="button" id="btn-copy-code" class="secondary" data-i18n="copy">Copy</button>
+        </span>
+        <small data-i18n="playerCodeHint">Keep this code to play on another device.</small>
+      </label>
+      <button type="button" id="btn-logout" class="secondary" data-i18n="logout">Sign out (play as guest)</button>
+      <hr>
+    </section>
+
+    <form id="form-register" class="field">
+      <span data-i18n="newPlayer">New player</span>
+      <span class="row-input">
+        <input id="input-name" maxlength="20" autocomplete="nickname" data-i18n-placeholder="namePlaceholder" placeholder="Your name">
+        <button type="submit" class="primary" data-i18n="create">Create</button>
+      </span>
+    </form>
+
+    <form id="form-login" class="field">
+      <span data-i18n="haveCode">Already have a player code?</span>
+      <span class="row-input">
+        <input id="input-code" autocomplete="off" spellcheck="false" data-i18n-placeholder="codePlaceholder" placeholder="Player code">
+        <button type="submit" class="secondary" data-i18n="login">Sign in</button>
+      </span>
+    </form>
+
+    <p id="player-error" class="error" role="alert"></p>
+    <p class="privacy" data-i18n="privacy">Privacy note …</p>
+    <form method="dialog"><button id="btn-guest" class="link" data-i18n="playAsGuest">Play as guest</button></form>
+  </dialog>
+
+  <!-- Bestenliste -->
+  <dialog id="dlg-board">
+    <form method="dialog" class="dlg-close"><button class="icon-btn" aria-label="Close">✕</button></form>
+    <h2 id="board-title">Leaderboard</h2>
+    <table class="board-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th data-i18n="name">Name</th>
+          <th data-i18n="played">Played</th>
+          <th data-i18n="wins">Wins</th>
+          <th data-i18n="winPct">Win %</th>
+          <th data-i18n="avgShort">Avg</th>
+          <th data-i18n="maxStreak">Max streak</th>
+        </tr>
+      </thead>
+      <tbody id="board-body"></tbody>
+    </table>
+    <p id="board-status" class="muted"></p>
+  </dialog>
+
+  <script src="js/storage.js?v=9"></script>
+  <script src="js/i18n.js?v=9"></script>
+  <script src="js/words.js?v=9"></script>
+  <script src="js/stats.js?v=9"></script>
+  <script src="js/online.js?v=9"></script>
+  <script src="js/game.js?v=9"></script>
+  <script src="js/app.js?v=9"></script>
+</body>
+</html>
