@@ -5,6 +5,7 @@ im Repository und im Namen der zugehörigen SQL-Datei (`supabase/vN_….sql`).
 
 | Version | Neu | SQL-Update |
 |---|---|---|
+| **v10** | Eigene Meldungen bei Sieg und ungültiger Eingabe | – |
 | **v9** | Neuer Name **Ratne**, eigene Farben (Türkis/Pink), eigene englische Wortauswahl (ENABLE + Häufigkeit), Datenschutzhinweis; bisherige Daten im Browser werden übernommen | – |
 | **v8** | Durchschnittlich gebrauchte Versuche (nur Siege) in Kopfzeile und Bestenliste | `v8_avg_guesses.sql` |
 | **v7** | Wortlänge 5 oder 6 Buchstaben; Statistik, Bestenliste und Spiel je Sprache und Länge | `v7_word_length.sql` |
